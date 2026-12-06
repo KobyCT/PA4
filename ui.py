@@ -73,7 +73,7 @@ def build_results_html(passage, df):
 
 def render_results(passage, df):
     if df.empty:
-        st.info("No vocabulary matched B1+ or the uncommon-word threshold.")
+        st.info("No vocabulary matched B1+ CEFR level. Try a different passage.")
         return
     st.caption(f"{len(df)} vocabulary items · CEFR levels are estimates")
     st.html(build_results_html(passage, df))

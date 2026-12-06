@@ -2,31 +2,29 @@ import pandas as pd
 import streamlit as st
 from script import analyze_passage, filter_data_frame
 from ui import render_results
-from wordfreq import zipf_frequency
 
 
-st.set_page_config(page_title="VocabLens", page_icon="📖", layout="wide")
-st.title("📖 VocabLens")
-st.write("Discover challenging words and understand them in context.")
+st.set_page_config(page_title="VocabMeaning", layout="wide")
+st.title("VocabMeaning")
+st.write("Discover challenging words (B1+) and understand them.")
 
 
 with st.sidebar:
-    st.header("Settings")
-    st.caption("Created by YOUR NAME")  # Replace with your name before submitting.
-    st.caption("Gemini model is configured in script.py.")
-    threshold = st.slider("Uncommon-word threshold", 1.0, 5.0, 3.5, 0.1)
-    st.caption("Keep words estimated B1+ OR below this Zipf frequency.")
-    st.caption("CEFR is estimated by Gemini. Frequency comes from wordfreq; missing entries are flagged.")
+    st.header("About the Program")
+    st.caption("Created by Chinnatad Rajariddhipariraksha 6730114721")
+    st.caption("for Basic Programming for NLP 2209261")
+    st.caption("The CEFR levels are estimates by Gemini and may not be accurate.")
+    st.caption("The program will detect words from the passage that have CEFR level of B1 or higher, and give the meaning and example of the word.")
     demo = st.button("Try demo", use_container_width=True)
 
-sample = (
+demo_passgae = (
     "She was reluctant to reveal the truth. The oppressive silence "
     "made her hesitate, but she refused to give up."
 )
 
 if demo:
-    st.session_state.passage = sample
-    st.session_state.result_passage = sample
+    st.session_state.passage = demo_passgae
+    st.session_state.result_passage = demo_passgae
     st.session_state.result = pd.DataFrame([
         {"word": "reluctant", "cefr": "B2", "meaning": "Not willing to do something.",
          "example": "He was reluctant to ask for help.", "forms": ["reluctant"]},
@@ -49,6 +47,7 @@ with st.form("analyze"):
     submitted = st.form_submit_button("Find vocabulary", type="primary")
 
 if submitted:
+    print(passage)
     if not passage.strip():
         st.warning("Enter a passage first.")
     else:
