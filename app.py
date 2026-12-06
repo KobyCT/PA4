@@ -14,7 +14,7 @@ with st.sidebar:
     st.caption("Created by Chinnatad Rajariddhipariraksha 6730114721")
     st.caption("for Basic Programming for NLP 2209261")
     st.caption("The CEFR levels are estimates by Gemini and may not be accurate.")
-    st.caption("The program will detect words from the passage that have CEFR level of B1 or higher, and give the meaning and example of the word.")
+    st.caption("The program will detect words from the passage that have CEFR level of B1 or higher, and give the meaning and example of the word. The list of word can be downloaded as a CSV file. Assisting Beginners to understand the passage better.")
     demo = st.button("Try demo", use_container_width=True)
 
 demo_passgae = (
