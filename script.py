@@ -1,6 +1,7 @@
 import json
 import pandas as pd
 from google import genai
+import streamlit as st
 
 
 def analyze_passage(passage, api_key):
@@ -34,8 +35,8 @@ if __name__ == "__main__":
     The sullen murmur of the bees shouldering their way through the long unmown grass, or circling with monotonous insistence round the dusty gilt horns of the straggling woodbine, seemed to make the stillness more oppressive. The dim roar of London was like the bourdon note of a distant organ.
     In the centre of the room, clamped to an upright easel, stood the full-length portrait of a young man of extraordinary personal beauty, and in front of it, some little distance away, was sitting the artist himself, Basil Hallward, whose sudden disappearance some years ago caused, at the time, such public excitement and gave rise to so many strange conjectures.
     """
-    api_key = "REMOVED_API_KEY"  # Replace with your actual API key
-    result = analyze_passage(passage, api_key)
+    api_key = st.secrets["GEMINI_API_KEY"]
+    result = analyze_passage(passage, api_key=api_key)
     df = filter_data_frame(result, "B1")  # Filter for words with CEFR level B1 or higher
     export_to_csv(df, "filtered_words.csv")  # Export filtered data to CSV
     print(df)
